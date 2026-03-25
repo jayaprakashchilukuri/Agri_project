@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌾 AgroTech Platform - Live Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(90deg, #059669 0%, #0284c7 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .nav-btn.active {
+            background-color: white;
+            color: #059669;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+
+        .language-select {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            background: white;
+            color: #059669;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #059669;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #0284c7;
+            margin-bottom: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 5px solid #059669;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #059669;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        thead {
+            background: linear-gradient(90deg, #059669 0%, #0284c7 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tbody tr:hover {
+            background-color: #f0fdf4;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #059669;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #059669;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2,132,199,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #059669 0%, #0284c7 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(5,150,105,0.3);
+        }
+
+        .btn-secondary {
+            background: #f0fdf4;
+            color: #059669;
+            border: 2px solid #059669;
+        }
+
+        .btn-secondary:hover {
+            background: #e0f2fe;
+        }
+
+        /* Weather Cards */
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .weather-card {
+            background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .weather-card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .weather-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Scheme Cards */
+        .scheme-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .scheme-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border-left: 5px solid #0284c7;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .scheme-card h3 {
+            color: #059669;
+            margin-bottom: 0.5rem;
+        }
+
+        .scheme-card .amount {
+            font-size: 1.5rem;
+            color: #0284c7;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        /* Calculator Results */
+        .result-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+            border: 2px solid #059669;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: white;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #0284c7;
+        }
+
+        .result-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #059669;
+        }
+
+        /* Disease Detection */
+        .disease-result {
+            background: linear-gradient(135deg, #fed7aa 0%, #fca5a5 100%);
+            color: #7c2d12;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .disease-result h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .confidence-bar {
+            background: white;
+            height: 30px;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .confidence-fill {
+            background: linear-gradient(90deg, #f97316 0%, #dc2626 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+
+        /* Marketplace */
+        .listing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .listing-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        }
+
+        .listing-header {
+            background: linear-gradient(90deg, #059669 0%, #0284c7 100%);
+            color: white;
+            padding: 1rem;
+        }
+
+        .listing-body {
+            padding: 1rem;
+        }
+
+        .listing-price {
+            font-size: 1.5rem;
+            color: #059669;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            margin-top: 1rem;
+            background: #25d366;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1fb354;
+        }
+
+        /* Chatbot */
+        .chat-container {
+            background: white;
+            border-radius: 1rem;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: linear-gradient(to bottom, #f0fdf4, white);
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            animation: slideIn 0.3s ease-in;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+
+        .chat-bubble {
+            max-width: 70%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            word-wrap: break-word;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: #059669;
+            color: white;
+            border-bottom-right-radius: 0.25rem;
+        }
+
+        .chat-message.bot .chat-bubble {
+            background: #e0f2fe;
+            color: #1f2937;
+            border-bottom-left-radius: 0.25rem;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: 2px solid #059669;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Admin Panel */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 3px dashed #059669;
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            background: #f0fdf4;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area:hover {
+            background: #e0f2fe;
+            border-color: #0284c7;
+        }
+
+        .upload-area.dragging {
+            background: #d1fae5;
+            border-color: #059669;
+            transform: scale(1.02);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-buttons {
+                gap: 0.25rem;
+            }
+
+            .nav-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.75rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+            }
+
+            .weather-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-title">🌾 AgroTech Platform</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+                <button class="nav-btn" onclick="showPage('prices')">📊 Prices</button>
+                <button class="nav-btn" onclick="showPage('weather')">🌤️ Weather</button>
+                <button class="nav-btn" onclick="showPage('schemes')">🏛️ Schemes</button>
+                <button class="nav-btn" onclick="showPage('practices')">📚 Practices</button>
+                <button class="nav-btn" onclick="showPage('calculator')">💰 Calculator</button>
+                <button class="nav-btn" onclick="showPage('marketplace')">🛒 Marketplace</button>
+                <button class="nav-btn" onclick="showPage('disease')">🦠 Disease</button>
+                <button class="nav-btn" onclick="showPage('chatbot')">🤖 Chatbot</button>
+                <button class="nav-btn" onclick="showPage('admin')">👨‍💼 Admin</button>
+            </div>
+            <select class="language-select" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="te">Telugu</option>
+                <option value="hi">हिंदी</option>
+            </select>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>🌾 AgroTech Platform</h1>
+                <p>Empowering Indian Farmers with Technology</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Market Prices</h3>
+                    <p>Real-time prices by state, district, and crop with 30-day trends</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌤️</div>
+                    <h3>Weather & Advisory</h3>
+                    <p>14-day forecast with crop-specific recommendations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏛️</div>
+                    <h3>Government Schemes</h3>
+                    <p>PM Kisan, Fasal Bima, PM Kusum, and state schemes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Best Practices</h3>
+                    <p>Expert farming guides, fertilizer, and irrigation advice</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Profit Calculator</h3>
+                    <p>Calculate costs, yields, profits, and ROI instantly</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Marketplace</h3>
+                    <p>Buy/sell crops and inputs directly with WhatsApp</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🦠</div>
+                    <h3>Disease Detection</h3>
+                    <p>AI-powered crop disease identification and treatment</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Smart Chatbot</h3>
+                    <p>24/7 farming assistance with instant answers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Multi-Language</h3>
+                    <p>Access in Telugu, Hindi, Kannada, Tamil, Marathi</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); padding: 2rem; border-radius: 1rem; text-align: center;">
+                <h2 style="color: #059669; margin-bottom: 1rem;">✨ What Makes Us Special</h2>
+                <p style="font-size: 1.1rem; color: #1f2937; line-height: 1.8;">
+                    <strong>Simple UI</strong> for non-tech farmers • <strong>Real data</strong> from markets and weather •
+                    <strong>Profit focus</strong> to increase earnings • <strong>Mobile first</strong> for basic phones •
+                    <strong>Free & Open</strong> with no subscription • <strong>Government integrated</strong> schemes
+                </p>
+            </div>
+        </div>
+
+        <!-- MARKET PRICES PAGE -->
+        <div id="prices" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">📊 Market Prices</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>State</label>
+                    <select id="priceState">
+                        <option>Andhra Pradesh</option>
+                        <option>Tamil Nadu</option>
+                        <option>Telangana</option>
+                        <option>Karnataka</option>
+                        <option>Maharashtra</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Crop</label>
+                    <select id="priceCrop">
+                        <option>Rice</option>
+                        <option>Wheat</option>
+                        <option>Cotton</option>
+                        <option>Sugarcane</option>
+                        <option>Onion</option>
+                    </select>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>District</th>
+                        <th>Mandi</th>
+                        <th>Min Price (₹)</th>
+                        <th>Max Price (₹)</th>
+                        <th>Avg Price (₹)</th>
+                    </tr>
+                </thead>
+                <tbody id="pricesTable">
+                    <tr>
+                        <td>Visakhapatnam</td>
+                        <td>Visakhapatnam Mandi</td>
+                        <td>₹1,850</td>
+                        <td>₹2,150</td>
+                        <td style="font-weight: bold; color: #059669;">₹2,000</td>
+                    </tr>
+                    <tr>
+                        <td>Krishna</td>
+                        <td>Vijayawada Mandi</td>
+                        <td>₹1,900</td>
+                        <td>₹2,200</td>
+                        <td style="font-weight: bold; color: #059669;">₹2,050</td>
+                    </tr>
+                    <tr>
+                        <td>Chittoor</td>
+                        <td>Chittoor Mandi</td>
+                        <td>₹1,750</td>
+                        <td>₹2,000</td>
+                        <td style="font-weight: bold; color: #059669;">₹1,875</td>
+                    </tr>
+                    <tr>
+                        <td>Kadapa</td>
+                        <td>Kadapa Mandi</td>
+                        <td>₹1,950</td>
+                        <td>₹2,250</td>
+                        <td style="font-weight: bold; color: #059669;">₹2,100</td>
+                    </tr>
+                    <tr>
+                        <td>Anantapur</td>
+                        <td>Anantapur Mandi</td>
+                        <td>₹1,800</td>
+                        <td>₹2,050</td>
+                        <td style="font-weight: bold; color: #059669;">₹1,925</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: #0284c7; margin-top: 2rem; margin-bottom: 1rem;">📈 30-Day Price Trend</h3>
+            <div style="background: white; padding: 2rem; border-radius: 1rem; text-align: center;">
+                <p style="color: #666; margin-bottom: 1rem;">Last 30 days average prices for Rice in Andhra Pradesh</p>
+                <div style="display: flex; align-items: flex-end; justify-content: space-around; height: 200px; padding: 1rem 0;">
+                    <div style="width: 20px; height: 60%; background: linear-gradient(to top, #059669, #a7f3d0); border-radius: 0.25rem;"></div>
+                    <div style="width: 20px; height: 70%; background: linear-gradient(to top, #059669, #a7f3d0); border-radius: 0.25rem;"></div>
+                    <div style="width: 20px; height: 75%; background: linear-gradient(to top, #059669, #a7f3d0); border-radius: 0.25rem;"></div>
+                    <div style="width: 20px; height: 80%; background: linear-gradient(to top, #059669, #a7f3d0); border-radius: 0.25rem;"></div>
+                    <div style="width: 20px; height: 65%; background: linear-gradient(to top, #059669, #a7f3d0); border-radius: 0.25rem;"></div>
+                    <div style="width: 20px; height: 85%; background: linear-gradient(to top, #059669, #a7f3d0); border-radius: 0.25rem;"></div>
+                    <div style="width: 20px; height: 90%; background: linear-gradient(to top, #059669, #a7f3d0); border-radius: 0.25rem;"></div>
+                </div>
+                <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">📊 Green bars show price trend over 30 days</p>
+            </div>
+        </div>
+
+        <!-- WEATHER PAGE -->
+        <div id="weather" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">🌤️ Weather & Crop Advisory</h2>
+
+            <div style="background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%); color: white; padding: 2rem; border-radius: 1rem; margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem;">📋 Today's Advisory for Rice Farming</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div>
+                        <strong>🌡️ Temperature Range</strong>
+                        <p>25-30°C (Optimal)</p>
+                    </div>
+                    <div>
+                        <strong>💧 Irrigation</strong>
+                        <p>5-7 cm water level</p>
+                    </div>
+                    <div>
+                        <strong>🌿 Fertilizer</strong>
+                        <p>120kg N, 60kg P, 40kg K per hectare</p>
+                    </div>
+                    <div>
+                        <strong>⚠️ Alert</strong>
+                        <p>Watch for fungal diseases (high humidity)</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #059669; margin-bottom: 1rem;">📅 14-Day Weather Forecast</h3>
+            <div class="weather-grid">
+                <div class="weather-card">
+                    <h4>Dec 2</h4>
+                    <p>🌞 Sunny</p>
+                    <p>28°C / 18°C</p>
+                    <p>💧 Humidity: 45%</p>
+                </div>
+                <div class="weather-card">
+                    <h4>Dec 3</h4>
+                    <p>☁️ Cloudy</p>
+                    <p>26°C / 17°C</p>
+                    <p>💧 Humidity: 60%</p>
+                </div>
+                <div class="weather-card">
+                    <h4>Dec 4</h4>
+                    <p>🌧️ Rainy</p>
+                    <p>22°C / 15°C</p>
+                    <p>💧 Humidity: 85%</p>
+                </div>
+                <div class="weather-card">
+                    <h4>Dec 5</h4>
+                    <p>🌞 Partly Cloudy</p>
+                    <p>27°C / 16°C</p>
+                    <p>💧 Humidity: 55%</p>
+                </div>
+                <div class="weather-card">
+                    <h4>Dec 6</h4>
+                    <p>🌞 Sunny</p>
+                    <p>29°C / 19°C</p>
+                    <p>💧 Humidity: 40%</p>
+                </div>
+                <div class="weather-card">
+                    <h4>Dec 7</h4>
+                    <p>☁️ Cloudy</p>
+                    <p>25°C / 14°C</p>
+                    <p>💧 Humidity: 70%</p>
+                </div>
+            </div>
+
+            <div style="background: #fef3c7; padding: 1.5rem; border-radius: 1rem; border-left: 4px solid #f59e0b;">
+                <h4 style="color: #92400e; margin-bottom: 0.5rem;">⚠️ Important Alert</h4>
+                <p style="color: #b45309;">High humidity expected on Dec 4-5. Monitor for fungal diseases. Consider preventive spraying if needed.</p>
+            </div>
+        </div>
+
+        <!-- GOVERNMENT SCHEMES PAGE -->
+        <div id="schemes" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">🏛️ Government Schemes for Farmers</h2>
+
+            <div class="scheme-cards">
+                <div class="scheme-card">
+                    <h3>PM Kisan Samman Nidhi</h3>
+                    <div class="amount">₹6,000/year</div>
+                    <p><strong>Eligibility:</strong> All farmers</p>
+                    <p><strong>Documents:</strong> Aadhaar, Bank Account, Land Records</p>
+                    <p><strong>Status:</strong> ✅ Active</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Learn More</button>
+                </div>
+
+                <div class="scheme-card">
+                    <h3>Pradhan Mantri Fasal Bima Yojana</h3>
+                    <div class="amount">Crop Insurance</div>
+                    <p><strong>Eligibility:</strong> All crop cultivators</p>
+                    <p><strong>Documents:</strong> Land Record, Photo ID, Bank Account</p>
+                    <p><strong>Status:</strong> ✅ Active</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Learn More</button>
+                </div>
+
+                <div class="scheme-card">
+                    <h3>PM Kusum (Solar Pumps)</h3>
+                    <div class="amount">₹95,000 Subsidy</div>
+                    <p><strong>Eligibility:</strong> Land-owning farmers</p>
+                    <p><strong>Documents:</strong> Land Title, Electricity Bill, Bank Account</p>
+                    <p><strong>Status:</strong> ✅ Active</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Learn More</button>
+                </div>
+
+                <div class="scheme-card">
+                    <h3>Soil Health Card Scheme</h3>
+                    <div class="amount">Free Soil Testing</div>
+                    <p><strong>Eligibility:</strong> All farmers</p>
+                    <p><strong>Documents:</strong> ID Proof, Land Record</p>
+                    <p><strong>Status:</strong> ✅ Active</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Learn More</button>
+                </div>
+
+                <div class="scheme-card">
+                    <h3>Kisan Credit Card</h3>
+                    <div class="amount">Flexible Loan</div>
+                    <p><strong>Eligibility:</strong> Active farmers</p>
+                    <p><strong>Documents:</strong> Land Records, Bank Account</p>
+                    <p><strong>Status:</strong> ✅ Active</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Learn More</button>
+                </div>
+
+                <div class="scheme-card">
+                    <h3>Pradhan Mantri Krishi Sinchayee Yojana</h3>
+                    <div class="amount">Irrigation Support</div>
+                    <p><strong>Eligibility:</strong> Farmers with irrigation potential</p>
+                    <p><strong>Documents:</strong> Land Title, Survey Number</p>
+                    <p><strong>Status:</strong> ✅ Active</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BEST PRACTICES PAGE -->
+        <div id="practices" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">📚 Best Farming Practices</h2>
+
+            <div class="form-group">
+                <label>Select Crop</label>
+                <select id="practiceCrop">
+                    <option>Rice</option>
+                    <option>Wheat</option>
+                    <option>Cotton</option>
+                    <option>Sugarcane</option>
+                    <option>Maize</option>
+                </select>
+            </div>
+
+            <div style="background: white; border-radius: 1rem; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                <h3 style="color: #059669; margin-bottom: 1rem;">🌾 Rice Cultivation Guide</h3>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div style="background: #e0f2fe; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #0284c7;">
+                        <h4 style="color: #0284c7; margin-bottom: 0.5rem;">📅 Season & Sowing</h4>
+                        <p><strong>Season:</strong> Kharif (Monsoon)</p>
+                        <p><strong>Sowing:</strong> May - July</p>
+                        <p><strong>Variety:</strong> Basmati, Ponni, PR-106</p>
+                    </div>
+
+                    <div style="background: #f0fdf4; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #059669;">
+                        <h4 style="color: #059669; margin-bottom: 0.5rem;">💧 Irrigation</h4>
+                        <p><strong>Water Level:</strong> 5-7 cm</p>
+                        <p><strong>Frequency:</strong> Every 7-10 days</p>
+                        <p><strong>Total:</strong> 10-12 irrigations</p>
+                    </div>
+
+                    <div style="background: #fef3c7; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #f59e0b;">
+                        <h4 style="color: #b45309; margin-bottom: 0.5rem;">🌿 Fertilizer</h4>
+                        <p><strong>Nitrogen:</strong> 120 kg/ha</p>
+                        <p><strong>Phosphorus:</strong> 60 kg/ha</p>
+                        <p><strong>Potash:</strong> 40 kg/ha</p>
+                    </div>
+
+                    <div style="background: #fecaca; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #dc2626;">
+                        <h4 style="color: #991b1b; margin-bottom: 0.5rem;">🦟 Pest Management</h4>
+                        <p><strong>Common:</strong> Leaf hopper, Stem borer</p>
+                        <p><strong>Control:</strong> Carbofuran spray</p>
+                        <p><strong>Timing:</strong> 30-45 days after sowing</p>
+                    </div>
+
+                    <div style="background: #d1e7dd; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #198754;">
+                        <h4 style="color: #0d3c26; margin-bottom: 0.5rem;">🏵️ Disease Management</h4>
+                        <p><strong>Common:</strong> Blast, Sheath blight</p>
+                        <p><strong>Prevention:</strong> Good drainage</p>
+                        <p><strong>Control:</strong> Fungicide spray</p>
+                    </div>
+
+                    <div style="background: #e7d5e8; padding: 1.5rem; border-radius: 0.5rem; border-left: 4px solid #7c3aed;">
+                        <h4 style="color: #5b21b6; margin-bottom: 0.5rem;">⏰ Harvest Time</h4>
+                        <p><strong>Duration:</strong> 120-150 days</p>
+                        <p><strong>Yield:</strong> 40-50 quintals/ha</p>
+                        <p><strong>Maturity:</strong> 20-25% moisture</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #059669; margin-bottom: 1rem;">✅ Pro Tips for Better Yield</h3>
+            <ul style="background: white; padding: 2rem; border-radius: 1rem; list-style: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;">✓ Use certified seeds from authorized dealers</li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;">✓ Do soil testing before sowing</li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;">✓ Maintain proper water level throughout</li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;">✓ Use organic manure 2 weeks before sowing</li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;">✓ Monitor pest/disease regularly</li>
+                <li style="padding: 0.75rem 0;">✓ Harvest at right time to avoid crop loss</li>
+            </ul>
+        </div>
+
+        <!-- PROFIT CALCULATOR PAGE -->
+        <div id="calculator" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">💰 Profit Calculator</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+                <div>
+                    <div class="form-group">
+                        <label>Seed Cost (₹)</label>
+                        <input type="number" value="5000" id="seedCost" onchange="calculateProfit()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fertilizer Cost (₹)</label>
+                        <input type="number" value="8000" id="fertilizerCost" onchange="calculateProfit()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Labor Cost (₹)</label>
+                        <input type="number" value="15000" id="laborCost" onchange="calculateProfit()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Irrigation Cost (₹)</label>
+                        <input type="number" value="5000" id="irrigationCost" onchange="calculateProfit()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pesticide Cost (₹)</label>
+                        <input type="number" value="3000" id="pesticide Cost" onchange="calculateProfit()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expected Yield (kg)</label>
+                        <input type="number" value="5000" id="yield" onchange="calculateProfit()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sale Price per kg (₹)</label>
+                        <input type="number" value="50" id="pricePerKg" onchange="calculateProfit()">
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%;" onclick="calculateProfit()">📊 Calculate Profit</button>
+                </div>
+
+                <div id="profitResult" class="result-box" style="display: none;">
+                    <h3 style="color: #059669; margin-bottom: 1rem;">📈 Your Profit Analysis</h3>
+                    
+                    <div class="result-item">
+                        <span>Total Cost</span>
+                        <span class="result-value" id="totalCost">₹36,000</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Total Revenue</span>
+                        <span class="result-value" id="totalRevenue">₹2,50,000</span>
+                    </div>
+
+                    <div style="background: linear-gradient(90deg, #059669 0%, #0284c7 100%); color: white; padding: 1rem; border-radius: 0.5rem; margin: 1rem 0;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Net Profit</span>
+                            <span id="netProfit" style="font-size: 1.3rem; font-weight: bold;">₹2,14,000</span>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Profit Margin</span>
+                        <span class="result-value" id="profitMargin">85.6%</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Return on Investment (ROI)</span>
+                        <span class="result-value" id="roi">594%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MARKETPLACE PAGE -->
+        <div id="marketplace" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">🛒 Agricultural Marketplace</h2>
+
+            <button class="btn btn-primary" style="margin-bottom: 2rem;" onclick="toggleMarketplaceForm()">+ Create New Listing</button>
+
+            <div id="marketplaceForm" style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem; display: none;">
+                <h3 style="color: #059669; margin-bottom: 1rem;">Create Your Listing</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Product Type</label>
+                        <select>
+                            <option>Crop</option>
+                            <option>Seed</option>
+                            <option>Fertilizer</option>
+                            <option>Machinery</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" placeholder="e.g., Basmati Rice">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="text" placeholder="e.g., 100 kg">
+                    </div>
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" placeholder="50000">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" placeholder="Your district">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Number</label>
+                        <input type="tel" placeholder="+91 XXXXXXXXXX">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Describe your product..."></textarea>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">📤 Post Listing</button>
+            </div>
+
+            <h3 style="color: #059669; margin-bottom: 1rem;">Featured Listings</h3>
+            <div class="listing-grid">
+                <div class="listing-card">
+                    <div class="listing-header">
+                        <span style="display: inline-block; background: rgba(255,255,255,0.3); padding: 0.3rem 0.6rem; border-radius: 0.3rem; font-size: 0.8rem;">Crop</span>
+                        <h3 style="margin-top: 0.5rem;">Basmati Rice</h3>
+                    </div>
+                    <div class="listing-body">
+                        <p><strong>Quantity:</strong> 100 kg</p>
+                        <p><strong>Location:</strong> Krishna District, AP</p>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0.5rem 0;">Premium quality, fresh harvest, certified seeds</p>
+                        <div class="listing-price">₹50,000</div>
+                        <button class="whatsapp-btn">💬 Contact on WhatsApp</button>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-header">
+                        <span style="display: inline-block; background: rgba(255,255,255,0.3); padding: 0.3rem 0.6rem; border-radius: 0.3rem; font-size: 0.8rem;">Fertilizer</span>
+                        <h3 style="margin-top: 0.5rem;">Urea 46%</h3>
+                    </div>
+                    <div class="listing-body">
+                        <p><strong>Quantity:</strong> 50 bags</p>
+                        <p><strong>Location:</strong> Visakhapatnam, AP</p>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0.5rem 0;">High quality, quick delivery available</p>
+                        <div class="listing-price">₹12,000/bag</div>
+                        <button class="whatsapp-btn">💬 Contact on WhatsApp</button>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-header">
+                        <span style="display: inline-block; background: rgba(255,255,255,0.3); padding: 0.3rem 0.6rem; border-radius: 0.3rem; font-size: 0.8rem;">Seed</span>
+                        <h3 style="margin-top: 0.5rem;">Hybrid Cotton Seeds</h3>
+                    </div>
+                    <div class="listing-body">
+                        <p><strong>Quantity:</strong> 25 kg</p>
+                        <p><strong>Location:</strong> Chittoor, AP</p>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0.5rem 0;">High yield variety, lab tested</p>
+                        <div class="listing-price">₹8,500/kg</div>
+                        <button class="whatsapp-btn">💬 Contact on WhatsApp</button>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-header">
+                        <span style="display: inline-block; background: rgba(255,255,255,0.3); padding: 0.3rem 0.6rem; border-radius: 0.3rem; font-size: 0.8rem;">Machinery</span>
+                        <h3 style="margin-top: 0.5rem;">Power Tiller Rent</h3>
+                    </div>
+                    <div class="listing-body">
+                        <p><strong>Duration:</strong> Per day/hour</p>
+                        <p><strong>Location:</strong> Kadapa District, AP</p>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0.5rem 0;">With operator, fuel included</p>
+                        <div class="listing-price">₹1,500/day</div>
+                        <button class="whatsapp-btn">💬 Contact on WhatsApp</button>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-header">
+                        <span style="display: inline-block; background: rgba(255,255,255,0.3); padding: 0.3rem 0.6rem; border-radius: 0.3rem; font-size: 0.8rem;">Crop</span>
+                        <h3 style="margin-top: 0.5rem;">Onion Bulbs</h3>
+                    </div>
+                    <div class="listing-body">
+                        <p><strong>Quantity:</strong> 500 kg</p>
+                        <p><strong>Location:</strong> Anantapur, AP</p>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0.5rem 0;">Fresh, sorted, ready for export</p>
+                        <div class="listing-price">₹35,000</div>
+                        <button class="whatsapp-btn">💬 Contact on WhatsApp</button>
+                    </div>
+                </div>
+
+                <div class="listing-card">
+                    <div class="listing-header">
+                        <span style="display: inline-block; background: rgba(255,255,255,0.3); padding: 0.3rem 0.6rem; border-radius: 0.3rem; font-size: 0.8rem;">Seed</span>
+                        <h3 style="margin-top: 0.5rem;">Tomato Seeds</h3>
+                    </div>
+                    <div class="listing-body">
+                        <p><strong>Quantity:</strong> 5 kg</p>
+                        <p><strong>Location:</strong> Tamil Nadu</p>
+                        <p style="color: #666; font-size: 0.9rem; margin: 0.5rem 0;">Certified, disease resistant variety</p>
+                        <div class="listing-price">₹4,500/kg</div>
+                        <button class="whatsapp-btn">💬 Contact on WhatsApp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DISEASE DETECTION PAGE -->
+        <div id="disease" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">🦠 AI Disease Detection</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+                <div>
+                    <div class="form-group">
+                        <label>Select Crop</label>
+                        <select id="diseaseCrop">
+                            <option>Rice</option>
+                            <option>Cotton</option>
+                            <option>Tomato</option>
+                            <option>Potato</option>
+                            <option>Wheat</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Leaf Image</label>
+                        <div class="upload-area" onclick="document.getElementById('diseaseImageInput').click()" onpaste="handlePaste(event)">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📷</div>
+                            <p style="font-size: 1rem; color: #059669; font-weight: 600;">Click to upload image</p>
+                            <p style="color: #666; font-size: 0.9rem;">or drag and drop</p>
+                            <p id="imageFileName" style="color: #059669; font-weight: 600; margin-top: 0.5rem;"></p>
+                        </div>
+                        <input type="file" id="diseaseImageInput" style="display: none;" accept="image/*" onchange="handleFileSelect(event)">
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="detectDisease()">🔍 Detect Disease</button>
+                </div>
+
+                <div id="diseaseResult" style="display: none;">
+                    <div class="disease-result">
+                        <h3 style="margin-bottom: 0.5rem;">Detected Disease: <strong>Early Blight</strong></h3>
+                        <p style="margin-bottom: 1rem;">🌾 Crop: Tomato</p>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <p style="font-weight: 600; margin-bottom: 0.5rem;">Confidence Level</p>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: 87%;">87%</div>
+                            </div>
+                        </div>
+
+                        <div style="background: white; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem;">
+                            <p style="font-weight: 600; color: #7c2d12; margin-bottom: 0.5rem;">📋 Symptoms Observed</p>
+                            <p style="color: #7c2d12;">Concentric brown spots with target-like appearance on leaves. Progressive defoliation from bottom to top.</p>
+                        </div>
+
+                        <div style="background: #d1fae5; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #059669;">
+                            <p style="font-weight: 600; color: #065f46; margin-bottom: 0.5rem;">✅ Treatment Recommendation</p>
+                            <ul style="color: #065f46; margin-left: 1.5rem; margin-bottom: 0;">
+                                <li>Remove infected leaves from bottom</li>
+                                <li>Apply Chlorothalonil or Mancozeb spray</li>
+                                <li>Ensure good airflow around plants</li>
+                                <li>Reduce irrigation to lower humidity</li>
+                                <li>Repeat spraying every 7-10 days</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: #fef3c7; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #f59e0b; margin-top: 1rem;">
+                            <p style="font-weight: 600; color: #b45309;">⚠️ Severity</p>
+                            <p style="color: #b45309; font-size: 1.2rem; font-weight: bold;">Medium</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: #059669; margin-top: 2rem; margin-bottom: 1rem;">📚 Common Crop Diseases</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Crop</th>
+                        <th>Disease</th>
+                        <th>Symptoms</th>
+                        <th>Treatment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rice</td>
+                        <td>Blast</td>
+                        <td>Brown spots on leaves</td>
+                        <td>Fungicide spray</td>
+                    </tr>
+                    <tr>
+                        <td>Cotton</td>
+                        <td>Leaf Curl</td>
+                        <td>Curled yellowing leaves</td>
+                        <td>Insecticide spray</td>
+                    </tr>
+                    <tr>
+                        <td>Tomato</td>
+                        <td>Early Blight</td>
+                        <td>Concentric brown spots</td>
+                        <td>Remove leaves, spray fungicide</td>
+                    </tr>
+                    <tr>
+                        <td>Potato</td>
+                        <td>Late Blight</td>
+                        <td>Water-soaked lesions</td>
+                        <td>Bordeaux mixture spray</td>
+                    </tr>
+                    <tr>
+                        <td>Wheat</td>
+                        <td>Rust</td>
+                        <td>Orange/brown rust</td>
+                        <td>Sulfur dust</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- CHATBOT PAGE -->
+        <div id="chatbot" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">🤖 Smart Farming Chatbot</h2>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message bot">
+                        <div class="chat-bubble">
+                            👋 Hello! I'm your AgroTech assistant. Ask me about farming, fertilizers, pests, or any agricultural question!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Ask your farming question..." onkeypress="if(event.key==='Enter') sendChat()">
+                    <button class="btn btn-primary" onclick="sendChat()" style="padding: 0.75rem 1.5rem;">Send</button>
+                </div>
+            </div>
+
+            <h3 style="color: #059669; margin-top: 2rem; margin-bottom: 1rem;">❓ Frequently Asked Questions</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                <button class="btn btn-secondary" style="text-align: left; padding: 1rem; height: auto; white-space: normal;" onclick="askQuestion('Which fertilizer should I use for cotton?')">
+                    "Which fertilizer should I use for cotton?"
+                </button>
+                <button class="btn btn-secondary" style="text-align: left; padding: 1rem; height: auto; white-space: normal;" onclick="askQuestion('What pesticide for stem borer?')">
+                    "What pesticide for stem borer?"
+                </button>
+                <button class="btn btn-secondary" style="text-align: left; padding: 1rem; height: auto; white-space: normal;" onclick="askQuestion('Which crop is profitable in Kharif?')">
+                    "Which crop is profitable in Kharif?"
+                </button>
+                <button class="btn btn-secondary" style="text-align: left; padding: 1rem; height: auto; white-space: normal;" onclick="askQuestion('How often should I irrigate rice?')">
+                    "How often should I irrigate rice?"
+                </button>
+                <button class="btn btn-secondary" style="text-align: left; padding: 1rem; height: auto; white-space: normal;" onclick="askQuestion('When is the best time to harvest cotton?')">
+                    "When is the best time to harvest cotton?"
+                </button>
+                <button class="btn btn-secondary" style="text-align: left; padding: 1rem; height: auto; white-space: normal;" onclick="askQuestion('What is soil health card scheme?')">
+                    "What is soil health card scheme?"
+                </button>
+            </div>
+        </div>
+
+        <!-- ADMIN PANEL PAGE -->
+        <div id="admin" class="page">
+            <h2 style="color: #059669; margin-bottom: 1.5rem;">👨‍💼 Admin Dashboard</h2>
+
+            <h3 style="color: #059669; margin-bottom: 1rem;">📊 Platform Analytics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">1,250</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">340</div>
+                    <div class="stat-label">Active Listings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">450</div>
+                    <div class="stat-label">Disease Detections</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">320</div>
+                    <div class="stat-label">Chatbot Queries</div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <h3 style="color: #059669; margin-bottom: 1rem;">🏆 Top Crops</h3>
+                    <ul style="list-style: none;">
+                        <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;"><span style="display: inline-block; background: #059669; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 0.5rem;">1</span>Rice</li>
+                        <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;"><span style="display: inline-block; background: #059669; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 0.5rem;">2</span>Cotton</li>
+                        <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;"><span style="display: inline-block; background: #059669; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 0.5rem;">3</span>Sugarcane</li>
+                        <li style="padding: 0.75rem 0;"><span style="display: inline-block; background: #059669; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 0.5rem;">4</span>Wheat</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <h3 style="color: #059669; margin-bottom: 1rem;">🌍 Top States</h3>
+                    <ul style="list-style: none;">
+                        <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;"><span style="display: inline-block; background: #0284c7; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 0.5rem;">1</span>Andhra Pradesh</li>
+                        <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;"><span style="display: inline-block; background: #0284c7; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 0.5rem;">2</span>Tamil Nadu</li>
+                        <li style="padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb;"><span style="display: inline-block; background: #0284c7; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 0.5rem;">3</span>Telangana</li>
+                        <li style="padding: 0.75rem 0;"><span style="display: inline-block; background: #0284c7; color: white; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; margin-right: 0.5rem;">4</span>Karnataka</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="color: #059669; margin-bottom: 1rem;">📁 Upload ML Training Dataset</h3>
+            <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <div class="form-group">
+                    <label>Dataset Type</label>
+                    <select>
+                        <option>Disease Detection</option>
+                        <option>Price Prediction</option>
+                        <option>Yield Estimation</option>
+                        <option>Weather Advisory</option>
+                    </select>
+                </div>
+
+                <div class="upload-area" onclick="document.getElementById('datasetInput').click()">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📁</div>
+                    <p style="font-size: 1rem; color: #059669; font-weight: 600;">Click to upload dataset</p>
+                    <p style="color: #666; font-size: 0.9rem;">CSV, JSON, or XLSX files</p>
+                </div>
+                <input type="file" id="datasetInput" style="display: none;">
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">📤 Upload Dataset</button>
+            </div>
+
+            <h3 style="color: #059669; margin-top: 2rem; margin-bottom: 1rem;">📋 Recent Activities</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Activity</th>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Uploaded ML Dataset</td>
+                        <td>Farmer 1</td>
+                        <td>Dec 2, 2025</td>
+                        <td><span style="background: #d1fae5; color: #065f46; padding: 0.3rem 0.6rem; border-radius: 0.3rem;">✓ Success</span></td>
+                    </tr>
+                    <tr>
+                        <td>Disease Detection Used</td>
+                        <td>Farmer 2</td>
+                        <td>Dec 2, 2025</td>
+                        <td><span style="background: #d1fae5; color: #065f46; padding: 0.3rem 0.6rem; border-radius: 0.3rem;">✓ Success</span></td>
+                    </tr>
+                    <tr>
+                        <td>Market Price Updated</td>
+                        <td>Admin</td>
+                        <td>Dec 2, 2025</td>
+                        <td><span style="background: #d1fae5; color: #065f46; padding: 0.3rem 0.6rem; border-radius: 0.3rem;">✓ Success</span></td>
+                    </tr>
+                    <tr>
+                        <td>Created New Scheme</td>
+                        <td>Admin</td>
+                        <td>Dec 1, 2025</td>
+                        <td><span style="background: #fecaca; color: #991b1b; padding: 0.3rem 0.6rem; border-radius: 0.3rem;">⏳ Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Translation Data
+        const translations = {
+            en: {
+                title: 'AgroTech Platform',
+                subtitle: 'Empowering Indian Farmers'
+            },
+            te: {
+                title: 'AgroTech ప్లాట్‌ఫాం',
+                subtitle: 'భారతీయ రైతులను శక్తివంతం చేయడం'
+            },
+            hi: {
+                title: 'AgroTech प्लेटफॉर्म',
+                subtitle: 'भारतीय किसानों को सशक्त बनाना'
+            }
+        };
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Language Change
+        function changeLanguage(lang) {
+            const title = document.querySelector('.nav-title');
+            if (translations[lang]) {
+                title.innerHTML = '🌾 ' + translations[lang].title;
+            }
+        }
+
+        // Profit Calculator
+        function calculateProfit() {
+            const seedCost = parseFloat(document.getElementById('seedCost').value) || 0;
+            const fertilizerCost = parseFloat(document.getElementById('fertilizerCost').value) || 0;
+            const laborCost = parseFloat(document.getElementById('laborCost').value) || 0;
+            const irrigationCost = parseFloat(document.getElementById('irrigationCost').value) || 0;
+            const pesticideCost = parseFloat(document.getElementById('pesticide Cost').value) || 0;
+            const yield_kg = parseFloat(document.getElementById('yield').value) || 0;
+            const pricePerKg = parseFloat(document.getElementById('pricePerKg').value) || 0;
+
+            const totalCost = seedCost + fertilizerCost + laborCost + irrigationCost + pesticideCost;
+            const totalRevenue = yield_kg * pricePerKg;
+            const netProfit = totalRevenue - totalCost;
+            const profitMargin = ((netProfit / totalRevenue) * 100).toFixed(1);
+            const roi = ((netProfit / totalCost) * 100).toFixed(1);
+
+            document.getElementById('totalCost').textContent = '₹' + totalCost.toLocaleString();
+            document.getElementById('totalRevenue').textContent = '₹' + totalRevenue.toLocaleString();
+            document.getElementById('netProfit').textContent = '₹' + netProfit.toLocaleString();
+            document.getElementById('profitMargin').textContent = profitMargin + '%';
+            document.getElementById('roi').textContent = roi + '%';
+
+            document.getElementById('profitResult').style.display = 'block';
+        }
+
+        // Marketplace Form
+        function toggleMarketplaceForm() {
+            const form = document.getElementById('marketplaceForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Disease Detection
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('imageFileName').textContent = '✓ ' + file.name;
+            }
+        }
+
+        function detectDisease() {
+            document.getElementById('diseaseResult').style.display = 'block';
+        }
+
+        // Chatbot
+        function sendChat() {
+            const input = document.getElementById('chatInput').value.trim();
+            if (!input) return;
+
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // User message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user';
+            userMsg.innerHTML = '<div class="chat-bubble">' + input + '</div>';
+            chatMessages.appendChild(userMsg);
+
+            // Bot response (simulated)
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message bot';
+                
+                let response = 'I understand your question about farming. ';
+                if (input.toLowerCase().includes('fertilizer')) {
+                    response = 'For rice, use NPK 120-60-40 kg/ha. Apply nitrogen in splits during growing season.';
+                } else if (input.toLowerCase().includes('pest') || input.toLowerCase().includes('insect')) {
+                    response = 'For stem borer, use Carbofuran or Quinolphos spray at 30-45 days after sowing.';
+                } else if (input.toLowerCase().includes('profit')) {
+                    response = 'Most profitable Kharif crops: Rice, Cotton, Maize. Check your local market prices for best returns.';
+                } else if (input.toLowerCase().includes('irrigate') || input.toLowerCase().includes('water')) {
+                    response = 'Rice needs 5-7 cm water level. Irrigate every 7-10 days depending on rainfall and soil.';
+                } else if (input.toLowerCase().includes('scheme') || input.toLowerCase().includes('subsidy')) {
+                    response = 'PM Kisan gives ₹6000/year. Fasal Bima provides crop insurance. Check eligibility on official websites.';
+                }
+                
+                botMsg.innerHTML = '<div class="chat-bubble">' + response + '</div>';
+                chatMessages.appendChild(botMsg);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 500);
+
+            document.getElementById('chatInput').value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            setTimeout(sendChat, 100);
+        }
+
+        // Initialize
+        calculateProfit();
+    </script>
+</body>
+</html>
